@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #100903;
+    --bg-espresso: #1D1008;
+    --bg-espresso-elevated: #26160C;
+    --accent-orange: #FF6A19;
+    --accent-amber: #FF9A42;
+    --text-warm: #F5EBDD;
+    --text-beige: #8D7765;
+    --text-beige-accessible: #B8A392;
+    --border-subtle: rgba(245, 235, 221, 0.09);
+    --border-amber: rgba(255, 106, 25, 0.28);
+  }
+
+  html {
+    background-color: #100903;
+    color: #F5EBDD;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #100903;
+    color: #F5EBDD;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF6A19;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom Atmospheric Aurora & Lighting Effects */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(12px, -28px, 0);
+    opacity: 0.75;
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.aurora-orb {
+  animation: auroraDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.orbit-ring-cw {
+  animation: orbitSpinSlow 28s linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring-ccw {
+  animation: orbitSpinReverse 20s linear infinite;
+  will-change: transform;
+}
+
+.ambient-particle {
+  animation: floatParticle var(--duration, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Glassmorphism Surface */
+.glass-surface {
+  background: linear-gradient(155deg, rgba(29, 16, 8, 0.84) 0%, rgba(16, 9, 3, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 235, 221, 0.09);
+}
+
+.glass-nav {
+  background: rgba(16, 9, 3, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(245, 235, 221, 0.08);
+}
+
+/* Interactive Spotlight & Gradient Border Card */
+.spotlight-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(29, 16, 8, 0.92) 0%, rgba(18, 10, 4, 0.96) 100%);
+  border: 1px solid rgba(245, 235, 221, 0.09);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 106, 25, 0.14),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(255, 154, 66, 0.38);
+  box-shadow: 0 20px 45px -18px rgba(255, 106, 25, 0.22);
+}
+
+/* Primary Amber Gradient CTA with Animated Shine */
+.btn-amber-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FF6A19 0%, #FF9A42 100%);
+  color: #100903;
+  box-shadow: 0 10px 28px -8px rgba(255, 106, 25, 0.45);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-amber-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-amber-primary:hover::after {
+  animation: shineSweep 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-amber-primary:hover {
+  box-shadow: 0 14px 36px -6px rgba(255, 106, 25, 0.62);
+}
+
+.btn-amber-primary:active {
+  transform: scale(0.97);
+}
+
+/* Secondary Glass CTA */
+.btn-espresso-secondary {
+  background: rgba(29, 16, 8, 0.72);
+  border: 1px solid rgba(245, 235, 221, 0.14);
+  color: #F5EBDD;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-espresso-secondary:hover {
+  background: rgba(38, 22, 12, 0.92);
+  border-color: rgba(255, 154, 66, 0.45);
+}
+
+.btn-espresso-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-orb,
+  .orbit-ring-cw,
+  .orbit-ring-ccw,
+  .ambient-particle,
+  .btn-amber-primary:hover::after {
+    animation: none !important;
+  }
+  .spotlight-card,
+  .btn-amber-primary,
+  .btn-espresso-secondary {
+    transition: none !important;
+  }
+}

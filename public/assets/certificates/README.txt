@@ -1,0 +1,1 @@
+Place your issued certificate image files (PNG/JPG/WebP) in this folder and update the corresponding `certificateImagePlaceholder` and `verificationUrlPlaceholder` values in `src/data/portfolioData.ts`.
